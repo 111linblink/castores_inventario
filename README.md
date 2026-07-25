@@ -91,6 +91,8 @@ pom.xml
 
 Se encuentran dentro dentro de la carpeta SCRIPTS
 
+**Ruta:** https://github.com/111linblink/castores_inventario/blob/main/SCRIPTS/conocimientos%20SQL%20y%20diagrama%20relacional.pdf
+
 ## Video de demostración
 
 **Link:** https://drive.google.com/file/d/1jY5XNzq00W9VtIHOkoIsAav2BtFzF304/view?usp=sharing
