@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Iniciar sesión · Castores Inventario</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+<div class="login-shell">
+    <div class="login-tag">
+        <div class="mark">CASTORES<span>.</span></div>
+        <span class="sub">Control de inventario / almacén</span>
+
+        <div th:if="${param.error}" class="alert alert-error">
+            <span class="stamp">Error</span>
+            <span>Correo o contraseña incorrectos.</span>
+        </div>
+        <div th:if="${param.logout}" class="alert alert-ok">
+            <span>Sesión cerrada correctamente.</span>
+        </div>
+
+        <form th:action="@{/login}" method="post">
+            <div>
+                <label class="hint">Correo</label>
+                <input type="email" name="username" required autofocus placeholder="nombre@castores.com">
+            </div>
+            <div>
+                <label class="hint">Contraseña</label>
+                <div class="pw-field">
+                    <input id="pw-input" type="password" name="password" required placeholder="••••••••">
+                    <button type="button" id="pw-toggle" class="pw-toggle" aria-label="Mostrar contraseña" aria-pressed="false">
+                        <svg id="pw-icon-open" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M1.5 12S5 5 12 5s10.5 7 10.5 7-3.5 7-10.5 7S1.5 12 1.5 12Z"/>
+                            <circle cx="12" cy="12" r="3"/>
+                        </svg>
+                        <svg id="pw-icon-closed" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="display:none;">
+                            <path d="M3 3l18 18"/>
+                            <path d="M10.6 10.6a3 3 0 0 0 4.24 4.24"/>
+                            <path d="M9.1 5.5C10 5.2 11 5 12 5c7 0 10.5 7 10.5 7-.7 1.3-1.7 2.7-3 3.9M6.2 6.7C3.6 8.3 1.5 12 1.5 12S5 19 12 19c1.3 0 2.5-.2 3.6-.6"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+            <button type="submit">Ingresar</button>
+        </form>
+
+        <div class="creds">
+            <b>Admin</b> — admin&#64;castores.com / admin123<br>
+            <b>Almacenista</b> — almacen&#64;castores.com / almacen123
+        </div>
+    </div>
+</div>
+
+<script th:inline="javascript">
+    const pwInput = document.getElementById('pw-input');
+    const pwToggle = document.getElementById('pw-toggle');
+    const iconOpen = document.getElementById('pw-icon-open');
+    const iconClosed = document.getElementById('pw-icon-closed');
+
+    pwToggle.addEventListener('click', () => {
+        const isVisible = pwInput.type === 'text';
+        pwInput.type = isVisible ? 'password' : 'text';
+        pwToggle.setAttribute('aria-pressed', String(!isVisible));
+        pwToggle.setAttribute('aria-label', isVisible ? 'Mostrar contraseña' : 'Ocultar contraseña');
+        iconOpen.style.display = isVisible ? 'block' : 'none';
+        iconClosed.style.display = isVisible ? 'none' : 'block';
+    });
+</script>
+</body>
+</html>

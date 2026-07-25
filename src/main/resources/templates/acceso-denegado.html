@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Acceso denegado · Castores Inventario</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+<div class="denied-shell">
+    <div class="denied-tag">
+        <span class="stamp-big">Acceso restringido</span>
+        <p>Tu rol no tiene permiso para ver este módulo.</p>
+        <a class="btn" th:href="@{/inventario}">Volver al inventario</a>
+    </div>
+</div>
+</body>
+</html>

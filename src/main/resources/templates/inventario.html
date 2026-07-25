@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Inventario · Castores</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+<div class="app-shell">
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="mark">CASTORES<span>.</span></div>
+            <span class="sub">Almacén / Inventario</span>
+        </div>
+        <nav>
+            <a th:href="@{/inventario}" class="active"><span class="tag"></span>Inventario</a>
+            <a th:href="@{/salida}" sec:authorize="hasRole('ALMACENISTA')"><span class="tag"></span>Salida de productos</a>
+            <a th:href="@{/historico}" sec:authorize="hasRole('ADMINISTRADOR')"><span class="tag"></span>Histórico</a>
+        </nav>
+        <div class="footer">
+            <a th:href="@{/logout}">
+                <span class="logout-label">⎋ Cerrar sesión</span>
+                <span class="user-email" sec:authentication="name">usuario</span>
+            </a>
+        </div>
+    </aside>
+
+    <main class="content">
+        <div class="page-head">
+            <div>
+                <span class="eyebrow">Módulo 01 · Inventario</span>
+                <h1>Inventario de productos</h1>
+            </div>
+        </div>
+
+        <div th:if="${error}" class="alert alert-error">
+            <span class="stamp">Error</span>
+            <span th:text="${error}"></span>
+        </div>
+
+        <div sec:authorize="hasRole('ADMINISTRADOR')" class="card">
+            <h2>Agregar nuevo producto</h2>
+            <form th:action="@{/inventario/agregar}" method="post" class="field-row">
+                <div>
+                    <label class="hint">Nombre</label>
+                    <input type="text" name="nombre" placeholder="Ej. Tarima de madera" required>
+                </div>
+                <button type="submit" style="align-self:flex-end;">Agregar · cantidad inicial 0</button>
+            </form>
+        </div>
+
+        <div sec:authorize="hasRole('ADMINISTRADOR')" class="card">
+            <h2>Entrada de producto</h2>
+            <form th:action="@{/inventario/entrada}" method="post" class="field-row">
+                <div>
+                    <label class="hint">Producto</label>
+                    <select name="idProducto" required>
+                        <option th:each="p : ${productos}" th:value="${p.idProducto}" th:text="${p.nombre}"></option>
+                    </select>
+                </div>
+                <div>
+                    <label class="hint">Cantidad</label>
+                    <input type="number" name="cantidad" min="1" placeholder="0" required>
+                </div>
+                <button type="submit" style="align-self:flex-end;">Registrar entrada</button>
+            </form>
+        </div>
+
+        <div class="card">
+            <h2>Productos <span class="count" th:text="'(' + ${#lists.size(productos)} + ' activos e inactivos)'"></span></h2>
+            <table th:if="${!#lists.isEmpty(productos)}">
+                <thead>
+                <tr>
+                    <th class="mono">ID</th><th>Nombre</th><th>Cantidad</th><th>Estatus</th>
+                    <th sec:authorize="hasRole('ADMINISTRADOR')">Acciones</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="p : ${productos}">
+                    <td class="mono id-tag" th:text="'#' + ${p.idProducto}"></td>
+                    <td th:text="${p.nombre}"></td>
+                    <td class="mono" th:text="${p.cantidad}"></td>
+                    <td>
+                        <span th:if="${p.estatus == 1}" class="pill pill-ok">Activo</span>
+                        <span th:if="${p.estatus == 0}" class="pill pill-off">Inactivo</span>
+                    </td>
+                    <td sec:authorize="hasRole('ADMINISTRADOR')">
+                        <form class="inline" th:if="${p.estatus == 1}" th:action="@{/inventario/baja}" method="post">
+                            <input type="hidden" name="idProducto" th:value="${p.idProducto}">
+                            <button type="submit" class="secondary">Dar de baja</button>
+                        </form>
+                        <form class="inline" th:if="${p.estatus == 0}" th:action="@{/inventario/reactivar}" method="post">
+                            <input type="hidden" name="idProducto" th:value="${p.idProducto}">
+                            <button type="submit" class="secondary">Reactivar</button>
+                        </form>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+            <p class="empty" th:if="${#lists.isEmpty(productos)}">Todavía no hay productos registrados.</p>
+        </div>
+    </main>
+</div>
+</body>
+</html>

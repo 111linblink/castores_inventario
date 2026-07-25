@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Histórico · Castores</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+<div class="app-shell">
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="mark">CASTORES<span>.</span></div>
+            <span class="sub">Almacén / Inventario</span>
+        </div>
+        <nav>
+            <a th:href="@{/inventario}"><span class="tag"></span>Inventario</a>
+            <a th:href="@{/salida}" sec:authorize="hasRole('ALMACENISTA')"><span class="tag"></span>Salida de productos</a>
+            <a th:href="@{/historico}" class="active"><span class="tag"></span>Histórico</a>
+        </nav>
+        <div class="footer">
+            <a th:href="@{/logout}">
+                <span class="logout-label">⎋ Cerrar sesión</span>
+                <span class="user-email" sec:authentication="name">usuario</span>
+            </a>
+        </div>
+    </aside>
+
+    <main class="content">
+        <div class="page-head">
+            <div>
+                <span class="eyebrow">Módulo 03 · Bitácora</span>
+                <h1>Histórico de movimientos</h1>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>Filtrar</h2>
+            <form th:action="@{/historico}" method="get" class="field-row">
+                <div>
+                    <label class="hint">Tipo de movimiento</label>
+                    <select name="tipo" onchange="this.form.submit()">
+                        <option value="" th:selected="${tipoSeleccionado == null or tipoSeleccionado == ''}">Todos</option>
+                        <option value="ENTRADA" th:selected="${tipoSeleccionado == 'ENTRADA'}">Entradas</option>
+                        <option value="SALIDA" th:selected="${tipoSeleccionado == 'SALIDA'}">Salidas</option>
+                    </select>
+                </div>
+            </form>
+        </div>
+
+        <div class="card">
+            <h2>Movimientos <span class="count" th:text="'(' + ${#lists.size(movimientos)} + ')'"></span></h2>
+            <table th:if="${!#lists.isEmpty(movimientos)}">
+                <thead>
+                <tr>
+                    <th class="mono">ID</th><th>Producto</th><th>Tipo</th><th>Cantidad</th><th>Usuario</th><th>Fecha</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="m : ${movimientos}">
+                    <td class="mono id-tag" th:text="'#' + ${m.idMovimiento}"></td>
+                    <td th:text="${m.producto.nombre}"></td>
+                    <td>
+                        <span th:if="${m.tipoMovimiento.name() == 'ENTRADA'}" class="pill pill-entrada">Entrada</span>
+                        <span th:if="${m.tipoMovimiento.name() == 'SALIDA'}" class="pill pill-salida">Salida</span>
+                    </td>
+                    <td class="mono" th:text="${m.cantidad}"></td>
+                    <td th:text="${m.usuario.nombre}"></td>
+                    <td class="mono" th:text="${#temporals.format(m.fecha, 'dd/MM/yyyy HH:mm')}"></td>
+                </tr>
+                </tbody>
+            </table>
+            <p class="empty" th:if="${#lists.isEmpty(movimientos)}">No hay movimientos registrados con este filtro.</p>
+        </div>
+    </main>
+</div>
+</body>
+</html>

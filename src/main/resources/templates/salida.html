@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Salida de productos · Castores</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+<div class="app-shell">
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="mark">CASTORES<span>.</span></div>
+            <span class="sub">Almacén / Inventario</span>
+        </div>
+        <nav>
+            <a th:href="@{/inventario}"><span class="tag"></span>Inventario</a>
+            <a th:href="@{/salida}" class="active"><span class="tag"></span>Salida de productos</a>
+            <a th:href="@{/historico}" sec:authorize="hasRole('ADMINISTRADOR')"><span class="tag"></span>Histórico</a>
+        </nav>
+        <div class="footer">
+            <a th:href="@{/logout}">
+                <span class="logout-label">⎋ Cerrar sesión</span>
+                <span class="user-email" sec:authentication="name">usuario</span>
+            </a>
+        </div>
+    </aside>
+
+    <main class="content">
+        <div class="page-head">
+            <div>
+                <span class="eyebrow">Módulo 02 · Salida</span>
+                <h1>Salida de productos</h1>
+            </div>
+        </div>
+
+        <div th:if="${error}" class="alert alert-error">
+            <span class="stamp">Error</span>
+            <span th:text="${error}"></span>
+        </div>
+
+        <div class="card">
+            <h2>Sacar inventario del almacén</h2>
+            <form th:action="@{/salida}" method="post" class="field-row">
+                <div>
+                    <label class="hint">Producto</label>
+                    <select name="idProducto" required>
+                        <option th:each="p : ${productos}" th:value="${p.idProducto}"
+                                th:text="${p.nombre + ' — disponible: ' + p.cantidad}"></option>
+                    </select>
+                </div>
+                <div>
+                    <label class="hint">Cantidad a sacar</label>
+                    <input type="number" name="cantidad" min="1" placeholder="0" required>
+                </div>
+                <button type="submit" style="align-self:flex-end;">Registrar salida</button>
+            </form>
+        </div>
+
+        <div class="card">
+            <h2>Productos activos <span class="count" th:text="'(' + ${#lists.size(productos)} + ')'"></span></h2>
+            <table th:if="${!#lists.isEmpty(productos)}">
+                <thead><tr><th class="mono">ID</th><th>Nombre</th><th>Cantidad disponible</th></tr></thead>
+                <tbody>
+                <tr th:each="p : ${productos}">
+                    <td class="mono id-tag" th:text="'#' + ${p.idProducto}"></td>
+                    <td th:text="${p.nombre}"></td>
+                    <td class="mono" th:text="${p.cantidad}"></td>
+                </tr>
+                </tbody>
+            </table>
+            <p class="empty" th:if="${#lists.isEmpty(productos)}">No hay productos activos disponibles.</p>
+        </div>
+    </main>
+</div>
+</body>
+</html>
