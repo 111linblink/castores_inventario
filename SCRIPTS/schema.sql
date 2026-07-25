@@ -1,6 +1,5 @@
 -- ============================================================
 -- Script de creación de base de datos - Sistema de Inventario
--- Grupo Castores - Evaluación Técnica
 -- DBMS: MySQL 8.0
 -- ============================================================
 
@@ -66,7 +65,3 @@ CREATE TABLE movimientos (
 -- ---------------------------------------------------------
 INSERT INTO roles (nombre) VALUES ('ADMINISTRADOR'), ('ALMACENISTA');
 
--- Contraseñas en texto plano abajo son solo referencia;
--- la app las guarda ya encriptadas con BCrypt al momento del registro/seed real.
--- admin@castores.com / admin123   -> ADMINISTRADOR
--- almacen@castores.com / almacen123 -> ALMACENISTA
