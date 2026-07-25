@@ -93,5 +93,4 @@ Se encuentran dentro dentro de la carpeta SCRIPTS
 
 ## Video de demostración
 
-`(Aquí va el link de Google Drive con el video del punto 4.3, mostrando login, permisos por rol y
-mensajes de error)`
+**Link:** https://drive.google.com/file/d/1jY5XNzq00W9VtIHOkoIsAav2BtFzF304/view?usp=sharing
